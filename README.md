@@ -25,6 +25,10 @@ without ever writing to the failed drive.
   storage reports Healthy and Online, Wi-Fi links at 1.2 Gbps, and a
   direct Tailscale ping to a Raspberry Pi node answers in 10 ms.
 
+![SanDisk SSD label with identifiers covered](images/sandisk-label-v2.jpg)
+
+*The failed drive: the original SanDisk 1 TB NVMe, retained under a no-write rule, identifiers covered. The label identifies the drive; the fault isolation is documented in the text and diagrams.*
+
 ## Method
 
 1. Localize the symptom at firmware level before involving an OS.
@@ -46,6 +50,10 @@ backup storage, and an interim development host for the recovery of the
 development environment the laptop had held. Primary work ran from a
 phone for nine days.
 
+![OneDrive mobile showing the AI-Workspace folder](images/workspace-mobile.jpg)
+
+*The workspace from the phone during the outage: OneDrive mobile, files reachable.*
+
 ## Results and open items
 
 Restored and validated: internal NVMe boot, storage health, Wi-Fi,
@@ -56,6 +64,35 @@ SanDisk, which still did not enumerate and was not written to. Still
 open: root cause (inconclusive by design) and a backup of the new
 installation. The full closure document records the evidence, the
 limitations and the lessons in detail.
+
+![Get-Disk output showing Disk 0 ADATA NVMe Online and a USB flash disk](images/get-disk.png)
+
+*Get-Disk after the restore: Disk 0 is the internal ADATA NVMe, Online. The only other enumerated disk is a USB flash drive.*
+
+![Add a device dialog: Couldn't connect, Bluetooth off](images/bluetooth-off.png)
+
+*First Bluetooth check, 3:48 PM: pairing failed while Bluetooth was turned off.*
+
+![Add a device dialog: WH-CH530 series connected, mic and audio](images/bluetooth-paired.png)
+
+*Second check, 3:53 PM: WH-CH530 series connected, mic and audio. Playback through the headphones was verified separately in the closure checks.*
+
+![OneDrive back up folders dialog](images/onedrive-folder-backup.jpg)
+
+*OneDrive folder backup on the restored machine: Desktop, Documents and Pictures backed up. Music and Videos sit outside folder backup.*
+
+![OneDrive web file list showing the sync test file](images/onedrive-sync-test-v2.jpg)
+
+*Live sync test, November 26, 2026: a 26-byte test file created on the Dell at 7:05 PM ET appeared in OneDrive web about a minute later, according to the verification note. This confirms one successful upload, not synchronization of every existing file.*
+
+Six items in Documents, Project4 displayed OneDrive synchronization
+error badges on November 26, 2026. The per-file cause was not diagnosed,
+and their current synchronization state remains unverified. A separate
+test confirmed one successful upload to OneDrive.
+
+![File History settings showing File History turned off](images/file-history-off-v2.jpg)
+
+*File History was disabled at closure. System Protection was also disabled, and an image backup of the new installation remained outstanding, as documented in the closure checks.*
 
 ## Lessons
 
